@@ -1282,6 +1282,7 @@
                                 </label>
                             </div>
                             <p id="embassy-note" class="doc-hint">※大使館（東京）・総領事館（大阪）にご提出される場合は、お申し込み時または納品後に予約日時（郵送の場合は発送日・到着予想日など）をお知らせください。追加料金なしでお客様をCCで付けて直接送信致します。</p>
+                            <p id="ink-stamp-note" class="doc-hint" hidden>※（旧）インクスタンプの場合、納品はデジタルスタンプより最低１日遅くなります。また、大使館・総領事館への直接送信はデジタルスタンプのみとなりますので、インクスタンプ付きNAATI認証翻訳書をお客様ご自身でご持参の上ご提出ください。紛失された場合は、インクスタンプからデジタルスタンプに切り替えての再発行（１通につき１,９８０円（税込））により、当方から直接送信することも可能です。</p>
                         </div>
                     </div>
 
@@ -1451,10 +1452,12 @@
 
         /* --- embassy note: shown for digital stamp, hidden for physical --- */
         var embassyNote   = document.getElementById('embassy-note');
+        var inkStampNote  = document.getElementById('ink-stamp-note');
         var stampRadios   = document.querySelectorAll('input[name="stamp"]');
         function syncEmbassyNote() {
           var selected = document.querySelector('input[name="stamp"]:checked');
           embassyNote.hidden = !selected || selected.value !== 'digital';
+          inkStampNote.hidden = !selected || selected.value === 'digital';
         }
         stampRadios.forEach(function (r) { r.addEventListener('change', syncEmbassyNote); });
         syncEmbassyNote();
