@@ -1470,7 +1470,7 @@ article.style-guide > .toc a {
 
 article.style-guide > .toc a:hover,
 article.style-guide > .toc a:focus-visible {
-  color: #241E1B;
+  color: #736759; /* the site's brown accent */
   text-decoration: underline;
 }
 
@@ -1576,4 +1576,18 @@ article.style-guide > .toc::after {
 @media all and (max-width: 768px), (pointer: coarse) {
   article.style-guide > .toc li { margin: 0; }
   article.style-guide > .toc details > ul a { min-height: 44px; padding: 13px 0; }
+}
+
+/* Two levels: larger top-level items, smaller and lighter sub-items,
+   and space above each group */
+article.style-guide > .toc > ul > li > a,
+article.style-guide > .toc summary > a { font-size: 1.1em; }
+article.style-guide > .toc details > ul { font-size: 0.85em; }
+article.style-guide > .toc details > ul a { color: #6E6A68; }
+/* keeps sub-item spacing as it was before the font got smaller */
+article.style-guide > .toc details > ul li { line-height: 1.43; }
+article.style-guide > .toc > ul > li + li { margin-top: 0.6em; }
+
+@media all and (min-width: 769px) and (pointer: fine) {
+  article.style-guide > .toc > ul > li + li { margin-top: calc(4px + 0.6em); }
 }
