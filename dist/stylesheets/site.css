@@ -1451,8 +1451,11 @@ article.style-guide > .toc-label {
   margin: 0 0 0.75em;
 }
 
-article.style-guide > .toc > ul {
+article.style-guide > .toc ul {
   margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
 }
 
 article.style-guide > .toc li {
@@ -1460,27 +1463,92 @@ article.style-guide > .toc li {
   line-height: 1.35;
 }
 
-article.style-guide > .toc > ul > li {
-  -webkit-column-break-inside: avoid;
-  break-inside: avoid;
-}
-
-article.style-guide > .toc li > ul {
-  margin: 0;
-  padding-left: 1.2em;
-  list-style: none;
-  font-size: 0.9em;
-}
-
 article.style-guide > .toc a {
-  display: block;
-  padding: 1px 0;
   text-decoration: none;
 }
 
 article.style-guide > .toc a:hover,
 article.style-guide > .toc a:focus-visible {
   text-decoration: underline;
+}
+
+/* Top-level rows. The summary is only as wide as its text, which stays
+   centred; the chevron hangs to the right of it. */
+article.style-guide > .toc > ul > li > a,
+article.style-guide > .toc summary {
+  display: block;
+  width: fit-content;
+  max-width: calc(100% - 88px);
+  margin: 0 auto;
+  text-wrap: balance;
+}
+
+article.style-guide > .toc > ul > li > a,
+article.style-guide > .toc summary > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+
+article.style-guide > .toc summary {
+  position: relative;
+  list-style: none;
+  cursor: pointer;
+}
+
+article.style-guide > .toc summary::-webkit-details-marker {
+  display: none;
+}
+
+article.style-guide > .toc .toc-chevron {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+}
+
+article.style-guide > .toc .toc-chevron::before {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 17px;
+  width: 9px;
+  height: 9px;
+  border: solid #54504E;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform .2s ease, top .2s ease;
+}
+
+article.style-guide > .toc details[open] .toc-chevron::before {
+  top: 19px;
+  transform: rotate(225deg);
+}
+
+/* Show keyboard focus on the chevron, so it is distinct from the link's */
+article.style-guide > .toc summary:focus-visible {
+  outline: none;
+}
+
+article.style-guide > .toc summary:focus-visible > .toc-chevron {
+  outline: 2px solid #241E1B;
+  outline-offset: -4px;
+}
+
+article.style-guide > .toc details > ul {
+  font-size: 0.9em;
+}
+
+article.style-guide > .toc details > ul a {
+  display: block;
+  padding: 1px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  article.style-guide > .toc .toc-chevron::before { transition: none; }
 }
 
 /* Closing rule: same shadow as .page-title, lighter */
@@ -1495,13 +1563,5 @@ article.style-guide > .toc::after {
 /* Touch-sized links on small and touch screens */
 @media all and (max-width: 768px), (pointer: coarse) {
   article.style-guide > .toc li { margin: 0; }
-  article.style-guide > .toc a { min-height: 44px; padding: 13px 0; }
-}
-
-@media all and (min-width: 1157px) {
-  article.style-guide > .toc > ul {
-    -webkit-column-count: 2;
-    column-count: 2;
-    column-gap: 3em;
-  }
+  article.style-guide > .toc details > ul a { min-height: 44px; padding: 13px 0; }
 }
