@@ -122,18 +122,20 @@
         line-height: 120%;
     }
     .style-guide h2.article-heading {
-        margin-top: 2em;
-        margin-bottom: 0.5em;
+        margin-top: 72px;
+        margin-bottom: 12px;
         scroll-margin-top: 1em;
     }
     .style-guide h3 {
         text-align: left;
         font-size: 1.15em;
-        margin-top: 1.5em;
-        margin-bottom: 0.25em;
+        margin-top: 32px;
+        margin-bottom: 6px;
         scroll-margin-top: 1em;
     }
-    .style-guide p, .style-guide li { line-height: 1.7; }
+    .style-guide h2.article-heading + *,
+    .style-guide h3 + * { margin-top: 0; }
+    .style-guide h2.article-heading + h3 { margin-top: 12px; }
     .style-guide ul, .style-guide ol { padding-left: 1.5em; padding-right: 0; font-family: Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif; color: #241E1B; }
     .style-guide li { margin-top: 0.5em; margin-bottom: 0.5em; }
     .style-guide a { color: #241E1B; text-decoration: underline; overflow-wrap: anywhere; }
