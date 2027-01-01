@@ -1436,3 +1436,72 @@ button.button {
   margin: 0.1em 0 1.5em;
 }
 .contact-information .faq-section dd a { color: inherit; text-decoration: underline; }
+
+/* Style guide contents block
+   ========================================================================== */
+
+article.style-guide > .toc-label {
+  font-family: 'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.2em;
+  line-height: 120%;
+  text-align: center;
+  color: #54504E;
+  margin: 0 0 0.75em;
+}
+
+article.style-guide > .toc > ul {
+  margin: 0;
+}
+
+article.style-guide > .toc li {
+  margin: 4px 0;
+  line-height: 1.35;
+}
+
+article.style-guide > .toc > ul > li {
+  -webkit-column-break-inside: avoid;
+  break-inside: avoid;
+}
+
+article.style-guide > .toc li > ul {
+  margin: 0;
+  padding-left: 1.2em;
+  list-style: none;
+  font-size: 0.9em;
+}
+
+article.style-guide > .toc a {
+  display: block;
+  padding: 1px 0;
+  text-decoration: none;
+}
+
+article.style-guide > .toc a:hover,
+article.style-guide > .toc a:focus-visible {
+  text-decoration: underline;
+}
+
+/* Closing rule: same shadow as .page-title, lighter */
+article.style-guide > .toc::after {
+  content: '';
+  display: block;
+  height: 30px; /* the shadow disappears if the box is much shorter */
+  margin: 0 0 2em;
+  box-shadow: 0px 8px 5px -5px rgba(107,96,107,0.55);
+}
+
+/* Touch-sized links on small and touch screens */
+@media all and (max-width: 768px), (pointer: coarse) {
+  article.style-guide > .toc li { margin: 0; }
+  article.style-guide > .toc a { min-height: 44px; padding: 13px 0; }
+}
+
+@media all and (min-width: 1157px) {
+  article.style-guide > .toc > ul {
+    -webkit-column-count: 2;
+    column-count: 2;
+    column-gap: 3em;
+  }
+}
