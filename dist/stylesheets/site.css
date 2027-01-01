@@ -506,7 +506,7 @@ header {
   padding: 1rem 1.5rem;
 }
 
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 1060px) {
   .hamburger-checkbox { display: none; }
   .hamburger-label { display: none; }
   .sidebar { display: none; }
