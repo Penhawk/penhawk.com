@@ -427,7 +427,7 @@ header {
 }
 
 .hamburger-checkbox:checked ~ .sidebar {
-  max-height: 300px;
+  max-height: 400px;
   z-index: 100;
 }
 
@@ -506,7 +506,7 @@ header {
   padding: 1rem 1.5rem;
 }
 
-@media screen and (min-width: 849px) {
+@media screen and (min-width: 1024px) {
   .hamburger-checkbox { display: none; }
   .hamburger-label { display: none; }
   .sidebar { display: none; }
