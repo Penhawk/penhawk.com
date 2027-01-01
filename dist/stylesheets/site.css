@@ -427,7 +427,7 @@ header {
 }
 
 .hamburger-checkbox:checked ~ .sidebar {
-  max-height: 300px;
+  max-height: 400px;
   z-index: 100;
 }
 
@@ -506,7 +506,7 @@ header {
   padding: 1rem 1.5rem;
 }
 
-@media screen and (min-width: 849px) {
+@media screen and (min-width: 1060px) {
   .hamburger-checkbox { display: none; }
   .hamburger-label { display: none; }
   .sidebar { display: none; }
@@ -1436,3 +1436,152 @@ button.button {
   margin: 0.1em 0 1.5em;
 }
 .contact-information .faq-section dd a { color: inherit; text-decoration: underline; }
+
+/* Style guide contents block
+   ========================================================================== */
+
+/* Typography is shared with the section H2s, in the style guide page's <style> */
+article.style-guide > .toc-label {
+  margin: 0 0 0.6em; /* 14.4px, as before the label got larger */
+}
+
+article.style-guide > .toc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+article.style-guide > .toc li {
+  margin: 4px 0;
+  line-height: 1.35;
+}
+
+article.style-guide > .toc a {
+  color: #54504E; /* same as .toc-label */
+  text-decoration: none;
+}
+
+article.style-guide > .toc a:hover,
+article.style-guide > .toc a:focus-visible {
+  color: #736759; /* the site's brown accent */
+  text-decoration: underline;
+}
+
+/* Top-level rows. The summary is only as wide as its text, which stays
+   centred; the chevron hangs to the right of it. */
+article.style-guide > .toc > ul > li > a,
+article.style-guide > .toc summary {
+  display: block;
+  width: fit-content;
+  max-width: calc(100% - 88px);
+  margin: 0 auto;
+  text-wrap: balance;
+}
+
+article.style-guide > .toc > ul > li > a,
+article.style-guide > .toc summary > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+
+article.style-guide > .toc summary {
+  position: relative;
+  list-style: none;
+  cursor: pointer;
+}
+
+article.style-guide > .toc summary::-webkit-details-marker {
+  display: none;
+}
+
+article.style-guide > .toc .toc-chevron {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+}
+
+article.style-guide > .toc .toc-chevron::before {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 17px;
+  width: 9px;
+  height: 9px;
+  border: solid #54504E;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform .2s ease, top .2s ease;
+}
+
+article.style-guide > .toc details[open] .toc-chevron::before {
+  top: 19px;
+  transform: rotate(225deg);
+}
+
+/* Show keyboard focus on the chevron, so it is distinct from the link's */
+article.style-guide > .toc summary:focus-visible {
+  outline: none;
+}
+
+article.style-guide > .toc summary:focus-visible > .toc-chevron {
+  outline: 2px solid #241E1B;
+  outline-offset: -4px;
+}
+
+article.style-guide > .toc details > ul {
+  font-size: 0.9em;
+}
+
+article.style-guide > .toc details > ul a {
+  display: block;
+  padding: 1px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  article.style-guide > .toc .toc-chevron::before { transition: none; }
+}
+
+/* Closing rule: same shadow as .page-title, lighter */
+article.style-guide > .toc::after {
+  content: '';
+  display: block;
+  height: 30px; /* the shadow disappears if the box is much shorter */
+  margin: 0 0 2em;
+  box-shadow: 0px 8px 5px -5px rgba(107,96,107,0.55);
+}
+
+/* Closer top-level rows with a mouse or trackpad on wide screens */
+@media all and (min-width: 769px) and (pointer: fine) {
+  article.style-guide > .toc > ul > li > a,
+  article.style-guide > .toc summary > a { min-height: 29px; }
+  article.style-guide > .toc .toc-chevron { width: 32px; height: 32px; margin-top: -16px; }
+  article.style-guide > .toc .toc-chevron::before { top: 9px; left: 11px; }
+  article.style-guide > .toc details[open] .toc-chevron::before { top: 13px; }
+  article.style-guide > .toc summary:focus-visible > .toc-chevron { outline-offset: -2px; }
+}
+
+/* Touch-sized links on small and touch screens */
+@media all and (max-width: 768px), (pointer: coarse) {
+  article.style-guide > .toc li { margin: 0; }
+  article.style-guide > .toc details > ul a { min-height: 44px; padding: 13px 0; }
+}
+
+/* Two levels: larger top-level items, smaller and lighter sub-items,
+   and space above each group */
+article.style-guide > .toc > ul > li > a,
+article.style-guide > .toc summary > a { font-size: 1.1em; }
+article.style-guide > .toc details > ul { font-size: 0.85em; }
+article.style-guide > .toc details > ul a { color: #6E6A68; }
+/* keeps sub-item spacing as it was before the font got smaller */
+article.style-guide > .toc details > ul li { line-height: 1.43; }
+article.style-guide > .toc > ul > li + li { margin-top: 0.6em; }
+
+@media all and (min-width: 769px) and (pointer: fine) {
+  article.style-guide > .toc > ul > li + li { margin-top: calc(4px + 0.6em); }
+}
