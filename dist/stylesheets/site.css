@@ -1562,6 +1562,16 @@ article.style-guide > .toc::after {
   box-shadow: 0px 8px 5px -5px rgba(107,96,107,0.55);
 }
 
+/* Closer top-level rows with a mouse or trackpad on wide screens */
+@media all and (min-width: 769px) and (pointer: fine) {
+  article.style-guide > .toc > ul > li > a,
+  article.style-guide > .toc summary > a { min-height: 29px; }
+  article.style-guide > .toc .toc-chevron { width: 32px; height: 32px; margin-top: -16px; }
+  article.style-guide > .toc .toc-chevron::before { top: 9px; left: 11px; }
+  article.style-guide > .toc details[open] .toc-chevron::before { top: 13px; }
+  article.style-guide > .toc summary:focus-visible > .toc-chevron { outline-offset: -2px; }
+}
+
 /* Touch-sized links on small and touch screens */
 @media all and (max-width: 768px), (pointer: coarse) {
   article.style-guide > .toc li { margin: 0; }
