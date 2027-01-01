@@ -1464,11 +1464,13 @@ article.style-guide > .toc li {
 }
 
 article.style-guide > .toc a {
+  color: #54504E; /* same as .toc-label */
   text-decoration: none;
 }
 
 article.style-guide > .toc a:hover,
 article.style-guide > .toc a:focus-visible {
+  color: #241E1B;
   text-decoration: underline;
 }
 
