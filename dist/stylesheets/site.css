@@ -1440,15 +1440,9 @@ button.button {
 /* Style guide contents block
    ========================================================================== */
 
+/* Typography is shared with the section H2s, in the style guide page's <style> */
 article.style-guide > .toc-label {
-  font-family: 'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, serif;
-  font-style: normal;
-  font-weight: 400;
-  font-size: 1.2em;
-  line-height: 120%;
-  text-align: center;
-  color: #54504E;
-  margin: 0 0 0.75em;
+  margin: 0 0 0.6em; /* 14.4px, as before the label got larger */
 }
 
 article.style-guide > .toc ul {
